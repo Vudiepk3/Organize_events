@@ -133,20 +133,22 @@ export const VideoShowcase: React.FC<VideoShowcaseProps> = ({
           </button>
 
           {/* Bottom badge overlay indicating current video index */}
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 pointer-events-none px-3.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-white/95 text-xs font-semibold tracking-wide flex items-center gap-2">
-            <span>Video {currentIndex + 1} / {videos.length}</span>
-            <div className="flex items-center gap-1">
-              {videos.map((_, idx) => (
-                <span
-                  key={idx}
-                  className={`inline-block rounded-full transition-all ${
-                    idx === currentIndex
-                      ? 'w-4 h-1.5 bg-amber-400'
-                      : 'w-1.5 h-1.5 bg-white/40'
-                  }`}
-                />
-              ))}
-            </div>
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 pointer-events-none px-3.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-white/95 text-xs font-semibold tracking-wide flex items-center gap-2 max-w-[90%]">
+            <span className="whitespace-nowrap">Video {currentIndex + 1} / {videos.length}</span>
+            {videos.length <= 15 && (
+              <div className="hidden sm:flex items-center gap-1">
+                {videos.map((_, idx) => (
+                  <span
+                    key={idx}
+                    className={`inline-block rounded-full transition-all ${
+                      idx === currentIndex
+                        ? 'w-4 h-1.5 bg-amber-400'
+                        : 'w-1.5 h-1.5 bg-white/40'
+                    }`}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
@@ -166,7 +168,7 @@ export const VideoShowcase: React.FC<VideoShowcaseProps> = ({
                 <span className="text-stone-300 font-medium">Chuyển đổi video:</span>
                 <span className="text-amber-400 font-semibold">{currentIndex + 1} / {videos.length}</span>
               </div>
-              <div className={`grid gap-1.5 ${
+              <div className={`grid gap-1.5 max-h-52 overflow-y-auto pr-0.5 ${
                 videos.length <= 4 
                   ? 'grid-cols-2 sm:grid-cols-4' 
                   : 'grid-cols-4'
