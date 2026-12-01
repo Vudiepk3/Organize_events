@@ -42,3 +42,23 @@ export const SITE_BRAND_INFO: MarqueeBrandInfo = {
 
 // Tương thích ngược với các file import DEFAULT_BRAND_INFO
 export const DEFAULT_BRAND_INFO = SITE_BRAND_INFO;
+
+// 3. CẤU HÌNH KHO ẢNH GITHUB TỰ ĐỘNG (KHÔNG CẦN FILE JSON)
+// Chỉ cần upload ảnh (.png / .jpg / .jpeg / .webp) vào thư mục rap-dam-cuoi hoặc rap-an-hoi
+// trên repo GitHub bên dưới, website sẽ TỰ ĐỘNG quét và hiển thị ảnh mới nhất!
+export const GITHUB_PHOTO_REPO = {
+  owner: 'Vudiepk3',
+  repo: 'assets_organize_events',
+  branch: 'main',
+  folders: {
+    'rap-dam-cuoi': {
+      category: 'dam-cuoi' as const,
+      categoryName: 'Rạp Đám Cưới',
+    },
+    'rap-an-hoi': {
+      category: 'an-hoi' as const,
+      categoryName: 'Rạp Ăn Hỏi',
+    },
+  },
+};
+

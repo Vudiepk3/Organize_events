@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Header } from './components/Header';
 import { MainMarqueeScreen } from './components/MainMarqueeScreen';
 import { LightboxModal } from './components/LightboxModal';
@@ -11,7 +11,7 @@ import { Footer } from './components/Footer';
 import { FallingPetals } from './components/FallingPetals';
 import { WeddingMusicPlayer } from './components/WeddingMusicPlayer';
 import { SITE_BRAND_INFO } from './config/siteConfig';
-import { getWeddingPhotos } from './utils/loadPhotos';
+import { fetchWeddingPhotos, getWeddingPhotos } from './utils/loadPhotos';
 import { getWeddingVideos } from './utils/loadVideos';
 import { MarqueeBrandInfo, MarqueeCategory, WeddingPhoto } from './types/wedding';
 
@@ -20,7 +20,7 @@ export default function App() {
   const [brandInfo] = useState<MarqueeBrandInfo>(SITE_BRAND_INFO);
 
   // Tự động đồng bộ tiêu đề trang web và thẻ meta khi danh sách địa điểm thay đổi
-  React.useEffect(() => {
+  useEffect(() => {
     const areasStr = (brandInfo.serviceAreas || []).join(', ');
     document.title = `${brandInfo.brandName} - Rạp Cưới & Ăn Hỏi (${areasStr})`;
     const metaDesc = document.querySelector('meta[name="description"]');
@@ -32,9 +32,19 @@ export default function App() {
     }
   }, [brandInfo]);
 
-  // Đọc danh sách ảnh trực tiếp từ JSON URL để tăng tốc độ hiển thị và giảm lag
-  const photos = useMemo(() => {
-    return getWeddingPhotos();
+  // Hiển thị ngay ảnh từ cache/dự phòng và tự động đồng bộ ảnh mới nhất từ GitHub repo (không cần JSON)
+  const [photos, setPhotos] = useState<WeddingPhoto[]>(() => getWeddingPhotos());
+
+  useEffect(() => {
+    let active = true;
+    fetchWeddingPhotos().then((livePhotos) => {
+      if (active && livePhotos.length > 0) {
+        setPhotos(livePhotos);
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   // Read local video directory or fallback to TikTok/YouTube marquee videos
