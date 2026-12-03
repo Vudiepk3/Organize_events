@@ -115,11 +115,15 @@ export const AttireFullscreenModal: React.FC<AttireFullscreenModalProps> = ({
 
       {/* Top Runway Header Bar */}
       <div
-        className="relative z-10 flex flex-wrap items-center justify-between gap-2 sm:gap-4 text-stone-100 max-w-7xl w-full mx-auto bg-[#14100E]/95 border border-amber-500/25 rounded-2xl px-3.5 py-2.5 sm:px-5 sm:py-3 shadow-xl"
+        className="relative z-10 flex flex-col md:grid md:grid-cols-[1fr_auto_1fr] items-center gap-2.5 sm:gap-4 text-stone-100 max-w-7xl w-full mx-auto bg-[#14100E]/95 border border-amber-500/25 rounded-2xl px-3.5 py-2.5 sm:px-5 sm:py-3 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2 text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-amber-400">
+        <div className="hidden md:flex items-center text-xs font-medium tracking-wider uppercase text-stone-400">
+          <span>Sàn Diễn Trang Phục</span>
+        </div>
+
+        <div className="min-w-0 text-center flex flex-col items-center justify-self-center">
+          <div className="flex items-center justify-center gap-2 text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-amber-400">
             <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
             <span className="font-mono">Mã SP: {activePhoto.productCode}</span>
             <span className="text-stone-600">·</span>
@@ -127,12 +131,12 @@ export const AttireFullscreenModal: React.FC<AttireFullscreenModalProps> = ({
               {safeIndex + 1} / {photos.length}
             </span>
           </div>
-          <h3 className="text-sm sm:text-lg font-serif font-bold text-white truncate mt-0.5">
+          <h3 className="text-sm sm:text-lg font-serif font-bold text-white truncate mt-0.5 max-w-full">
             {activePhoto.title}
           </h3>
         </div>
 
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div className="flex items-center justify-center md:justify-self-end gap-1.5 sm:gap-2 shrink-0">
           <a
             href={tiktokUrl}
             target="_blank"
