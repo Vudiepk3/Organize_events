@@ -1,10 +1,11 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { Sparkles, MapPin, Phone, CheckCircle2, Video, ChevronDown } from 'lucide-react';
+import { Sparkles, MapPin, Phone, CheckCircle2, Video, ChevronDown, Shirt } from 'lucide-react';
 import { MarqueeBrandInfo, MarqueeCategory, WeddingPhoto } from '../types/wedding';
 import { WeddingVideo } from '../utils/loadVideos';
 import { PhotoCard } from './PhotoCard';
 import { VideoCard } from './VideoCard';
 import { VideoShowcase } from './VideoShowcase';
+import { PartyAttireShowcase } from './PartyAttireShowcase';
 import { SERVICE_AREAS } from '../config/siteConfig';
 
 interface MainMarqueeScreenProps {
@@ -24,8 +25,8 @@ export const MainMarqueeScreen: React.FC<MainMarqueeScreenProps> = ({
   onSelectCategory,
   onOpenLightbox,
 }) => {
-  // Primary Tab state: 'photos' (Mẫu Rạp Cưới & Ăn Hỏi) vs 'videos' (Video Thực Tế)
-  const [activeMainTab, setActiveMainTab] = useState<'photos' | 'videos'>('photos');
+  // Primary Tab state: 'photos' (Mẫu Rạp Cưới), 'videos' (Video Thực Tế), 'attire' (Đi Tiệc Mặc Gì)
+  const [activeMainTab, setActiveMainTab] = useState<'photos' | 'videos' | 'attire'>('photos');
   const [selectedVideoIndex, setSelectedVideoIndex] = useState<number>(0);
   
   // Progressive display to avoid rendering hundreds of items at once (zero lag)
@@ -128,21 +129,21 @@ export const MainMarqueeScreen: React.FC<MainMarqueeScreenProps> = ({
           </div>
         </div>
 
-        {/* 2 PRIMARY TABS: [Tab 1: Mẫu Rạp Cưới & Ăn Hỏi (Ảnh)] vs [Tab 2: Video Thực Tế Công Trình] */}
+        {/* 3 PRIMARY TABS: [Mẫu Rạp Cưới] | [Video Thực Tế] | [Đi Tiệc Mặc Gì] */}
         <div className="flex items-center justify-center mb-6">
-          <div className="grid grid-cols-2 p-1.5 bg-stone-200/90 rounded-2xl border border-stone-300/80 shadow-sm max-w-lg w-full">
+          <div className="grid grid-cols-3 gap-1 p-1.5 bg-stone-200/90 rounded-2xl border border-stone-300/80 shadow-sm max-w-2xl w-full">
             <button
               type="button"
               onClick={() => setActiveMainTab('photos')}
-              className={`flex items-center justify-center gap-1.5 sm:gap-2 py-3 px-2 sm:px-4 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${activeMainTab === 'photos'
+              className={`flex items-center justify-center gap-1.5 sm:gap-2 py-3 px-1.5 sm:px-4 rounded-xl font-bold text-[11px] sm:text-sm transition-all cursor-pointer whitespace-nowrap ${activeMainTab === 'photos'
                 ? 'bg-amber-600 text-white shadow-md shadow-amber-900/20 ring-1 ring-amber-400'
                 : 'text-stone-700 hover:text-stone-950 hover:bg-white/60'
                 }`}
             >
-              <Sparkles className="w-4 h-4 text-amber-200 shrink-0" />
+              <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-200 shrink-0 hidden sm:block" />
               <span className="truncate">Mẫu Rạp Cưới</span>
               <span
-                className={`px-2 py-0.5 rounded-full text-[11px] font-mono shrink-0 ${activeMainTab === 'photos' ? 'bg-black/25 text-white' : 'bg-stone-300/80 text-stone-700'
+                className={`hidden sm:inline-flex px-2 py-0.5 rounded-full text-[11px] font-mono shrink-0 ${activeMainTab === 'photos' ? 'bg-black/25 text-white' : 'bg-stone-300/80 text-stone-700'
                   }`}
               >
                 {photos.length}
@@ -152,17 +153,28 @@ export const MainMarqueeScreen: React.FC<MainMarqueeScreenProps> = ({
             <button
               type="button"
               onClick={() => setActiveMainTab('videos')}
-              className={`flex items-center justify-center gap-1.5 sm:gap-2 py-3 px-2 sm:px-4 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${activeMainTab === 'videos'
+              className={`flex items-center justify-center gap-1.5 sm:gap-2 py-3 px-1.5 sm:px-4 rounded-xl font-bold text-[11px] sm:text-sm transition-all cursor-pointer whitespace-nowrap ${activeMainTab === 'videos'
                 ? 'bg-stone-900 text-white shadow-md shadow-black/25 ring-1 ring-stone-700'
                 : 'text-stone-700 hover:text-stone-950 hover:bg-white/60'
                 }`}
             >
-              <Video className="w-4 h-4 text-amber-400 shrink-0" />
+              <Video className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400 shrink-0 hidden sm:block" />
               <span className="truncate">Video Thực Tế</span>
-              <span className="px-2 py-0.5 rounded-full text-[11px] font-mono shrink-0 bg-rose-600 text-white flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+              <span className="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[11px] font-mono shrink-0 bg-rose-600 text-white items-center gap-1">
                 {videos.length}
               </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveMainTab('attire')}
+              className={`flex items-center justify-center gap-1.5 sm:gap-2 py-3 px-1.5 sm:px-4 rounded-xl font-bold text-[11px] sm:text-sm transition-all cursor-pointer whitespace-nowrap ${activeMainTab === 'attire'
+                ? 'bg-amber-800 text-white shadow-md shadow-amber-950/25 ring-1 ring-amber-500'
+                : 'text-stone-700 hover:text-stone-950 hover:bg-white/60'
+                }`}
+            >
+              <Shirt className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-300 shrink-0 hidden sm:block" />
+              <span className="truncate">Đi Tiệc Mặc Gì</span>
             </button>
           </div>
         </div>
@@ -305,6 +317,13 @@ export const MainMarqueeScreen: React.FC<MainMarqueeScreenProps> = ({
               </p>
             </div>
           )}
+        </section>
+      )}
+
+      {/* ===================== TAB 3 CONTENT: ĐI TIỆC MẶC GÌ ===================== */}
+      {activeMainTab === 'attire' && (
+        <section aria-label="Gợi ý trang phục đi tiệc cưới">
+          <PartyAttireShowcase tiktokUrl={brandInfo.tiktokUrl} />
         </section>
       )}
     </main>

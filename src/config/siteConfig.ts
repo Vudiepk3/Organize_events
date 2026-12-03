@@ -62,3 +62,21 @@ export const GITHUB_PHOTO_REPO = {
   },
 };
 
+// 4. CẤU HÌNH KHO ẢNH "ĐI TIỆC MẶC GÌ" TRÊN GITHUB (KHÔNG CẦN FILE JSON)
+// Chỉ cần upload ảnh (.jpg / .jpeg / .png / .webp) vào thư mục aodai hoặc dam_vay
+// trên cùng repo GitHub, tab Đi Tiệc Mặc Gì sẽ TỰ ĐỘNG quét và hiển thị ảnh mới!
+export const GITHUB_ATTIRE_REPO = {
+  owner: 'Vudiepk3',
+  repo: 'assets_organize_events',
+  branch: 'main',
+  folders: {
+    aodai: {
+      category: 'aodai' as const,
+      categoryName: 'Áo dài',
+    },
+    dam_vay: {
+      category: 'dam_vay' as const,
+      categoryName: 'Đầm - Váy',
+    },
+  },
+};
